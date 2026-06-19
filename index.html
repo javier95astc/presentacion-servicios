@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Estrategia de Contenidos · Javier Astorga</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Libre+Franklin:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root{
+    --paper:      #F1EEE5;
+    --paper-deep: #E7E2D3;
+    --ink:        #15140E;
+    --ink-soft:   #4B4940;
+    --rule:       #D9D3C2;
+    --mark:       #8C3A28;
+    --mark-light: #C1654A;
+    --serif: 'Fraunces', Georgia, serif;
+    --sans:  'Libre Franklin', system-ui, sans-serif;
+    --mono:  'Space Mono', monospace;
+    --max:   720px;
+  }
+
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce){ html { scroll-behavior: auto; } }
+
+  body{
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    font-size: 17px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before{
+    content:'';
+    position: fixed;
+    top:0; left:0; width:100%; height: 4px;
+    background: var(--mark);
+    z-index: 60;
+  }
+
+  a { color: inherit; }
+  :focus-visible{ outline: 2px solid var(--mark); outline-offset: 3px; }
+
+  .container{ max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+
+  /* ---- grid row used by content sections with side marginalia ---- */
+  .row{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+  @media (min-width: 860px){
+    .row{ grid-template-columns: 140px 1fr; gap: 44px; }
+  }
+
+  .tag{
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--mark);
+  }
+  @media (min-width: 860px){
+    .tag{ position: sticky; top: 64px; align-self: start; padding-top: 6px; }
+  }
+
+  .row h2{
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(1.35rem, 3vw, 1.8rem);
+    line-height: 1.3;
+    color: var(--ink);
+    max-width: 540px;
+    margin-bottom: 16px;
+  }
+
+  .prose p, p.prose{
+    color: var(--ink-soft);
+    max-width: 600px;
+    margin-bottom: 16px;
+    font-size: 1rem;
+  }
+  .prose p:last-child{ margin-bottom: 0; }
+
+  .lead::first-letter{
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 3.6em;
+    line-height: .78;
+    float: left;
+    padding: .03em .07em 0 0;
+    color: var(--ink);
+  }
+
+  .terms{
+    font-family: var(--mono);
+    font-size: .72rem;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    line-height: 2;
+    max-width: 560px;
+    margin-top: 18px;
+  }
+
+  /* ---- service list ---- */
+  .service-list{ margin-top: 22px; }
+  .service-item{
+    display: flex;
+    gap: 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: baseline;
+    max-width: 620px;
+  }
+  .service-item:first-child{ border-top: 1px solid var(--rule); }
+  .snum{
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: .85rem;
+    color: var(--mark);
+    flex-shrink: 0;
+    width: 20px;
+  }
+  .sname{ font-size: .98rem; color: var(--ink); font-weight: 400; }
+  .sdesc{ font-size: .85rem; color: var(--ink-soft); margin-top: 3px; line-height: 1.6; }
+
+  /* ---- reveal-on-scroll ---- */
+  .reveal{ opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; transition-delay: calc(var(--i, 0) * 70ms); }
+  .reveal.in{ opacity: 1; transform: translateY(0); }
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity: 1; transform: none; transition: none; }
+  }
+
+  /* ---- dark "cover" sections (bookends of the dossier) ---- */
+  .dark{
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .dark .container{ padding-top: 88px; padding-bottom: 88px; }
+
+  .kicker{
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--mark-light);
+    margin-bottom: 26px;
+  }
+  .cover h1{
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(2rem, 5.6vw, 3.15rem);
+    line-height: 1.16;
+    letter-spacing: -.01em;
+    max-width: 600px;
+    margin-bottom: 22px;
+  }
+  .cover h1 em{ font-style: italic; color: var(--mark-light); }
+  .cover .sub{
+    font-size: .98rem;
+    color: #C9C4B3;
+    max-width: 480px;
+    line-height: 1.8;
+  }
+
+  /* ---- paper sections ---- */
+  .section{ padding: 72px 0; }
+  .section.deep{ background: var(--paper-deep); }
+
+  /* ---- pull quote blocks ---- */
+  .pull blockquote{
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.4rem, 3.6vw, 2rem);
+    line-height: 1.4;
+    max-width: 620px;
+    border-left: 3px solid var(--mark-light);
+    padding-left: 22px;
+    margin-bottom: 26px;
+  }
+  .pull.dark blockquote{ color: var(--paper); }
+  .pull p.after{
+    font-size: .95rem;
+    max-width: 540px;
+    margin-left: 25px;
+  }
+  .pull.dark p.after{ color: #C9C4B3; }
+
+  /* ---- contact ---- */
+  .contact .container{ padding-top: 56px; padding-bottom: 96px; }
+  .contact h2{
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.3rem, 3vw, 1.65rem);
+    margin-bottom: 30px;
+  }
+  .contact-list{ list-style: none; display: flex; flex-direction: column; gap: 18px; }
+  .contact-list li{ display: flex; align-items: baseline; gap: 14px; border-bottom: 1px solid #2A2920; padding-bottom: 14px; }
+  .clabel{
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--mark-light);
+    width: 110px;
+    flex-shrink: 0;
+  }
+  .cval{ font-size: .98rem; color: var(--paper); }
+  .cval a{ text-decoration: none; border-bottom: 1px solid #585746; }
+  .cval a:hover{ color: var(--mark-light); border-color: var(--mark-light); }
+
+  footer{ padding: 30px 28px; text-align: center; background: var(--ink); }
+  footer p{
+    font-family: var(--mono);
+    font-size: .68rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #8A8775;
+  }
+</style>
+</head>
+<body>
+
+<!-- CUBIERTA -->
+<header class="dark cover">
+  <div class="container">
+    <p class="kicker">Estrategia de Contenidos</p>
+    <h1>Cada empresa tiene una historia que vale la pena <em>contar.</em></h1>
+    <p class="sub">Transformemos la experiencia, el conocimiento y los valores de tu organización en contenido que conecte con las personas.</p>
+  </div>
+</header>
+
+<!-- EL CONTEXTO -->
+<section class="section">
+  <div class="row">
+    <p class="tag">El contexto</p>
+    <div>
+      <h2 class="reveal" style="--i:1">Las personas buscan confianza antes de tomar una decisión.</h2>
+      <div class="prose">
+        <p class="lead reveal" style="--i:2">Antes de contratar un servicio o elegir un proveedor, las personas investigan y comparan. Una estrategia de contenidos bien ejecutada te permite estar presente en ese momento con claridad y credibilidad.</p>
+      </div>
+      <p class="terms reveal" style="--i:3">Mayor visibilidad · Credibilidad y autoridad · Reconocimiento de marca · Presencia constante · Diferenciación · Cercanía con clientes</p>
+    </div>
+  </div>
+</section>
+
+<!-- EL PUNTO DE PARTIDA -->
+<section class="section deep">
+  <div class="row">
+    <p class="tag">El punto de partida</p>
+    <div>
+      <h2 class="reveal" style="--i:1">El contenido está más cerca de lo que parece.</h2>
+      <div class="prose">
+        <p class="reveal" style="--i:2">Muchas organizaciones creen que no tienen nada interesante que publicar. En realidad, cada empresa acumula historias, procesos y conocimientos que pueden transformarse en contenido valioso.</p>
+      </div>
+      <p class="terms reveal" style="--i:3">Historia de la empresa · Equipo humano · Casos de éxito · Procesos internos · Experiencia del rubro · Cultura organizacional · Consejos prácticos · Impacto en clientes</p>
+    </div>
+  </div>
+</section>
+
+<!-- LO QUE OFREZCO -->
+<section class="section">
+  <div class="row">
+    <p class="tag">Lo que ofrezco</p>
+    <div>
+      <h2 class="reveal" style="--i:1">Un trabajo periodístico aplicado a tu marca.</h2>
+      <div class="prose">
+        <p class="reveal" style="--i:2">Con formación en periodismo y experiencia en comunicación digital, traduzco lo que tu organización sabe y vive en contenido que genera valor y cercanía.</p>
+      </div>
+      <div class="service-list">
+        <div class="service-item reveal" style="--i:3">
+          <span class="snum">i.</span>
+          <div><div class="sname">Estrategia de contenidos</div><div class="sdesc">Objetivos, audiencias, canales y línea editorial según tu identidad de marca.</div></div>
+        </div>
+        <div class="service-item reveal" style="--i:4">
+          <span class="snum">ii.</span>
+          <div><div class="sname">Storytelling de marca</div><div class="sdesc">Las historias que definen quién eres, qué haces y por qué importa.</div></div>
+        </div>
+        <div class="service-item reveal" style="--i:5">
+          <span class="snum">iii.</span>
+          <div><div class="sname">Redacción para redes sociales</div><div class="sdesc">Publicaciones, artículos y newsletters con criterio editorial y coherencia de voz.</div></div>
+        </div>
+        <div class="service-item reveal" style="--i:6">
+          <span class="snum">iv.</span>
+          <div><div class="sname">Calendarios editoriales</div><div class="sdesc">Planificación de contenidos con ideas, fechas y estructura de publicación.</div></div>
+        </div>
+        <div class="service-item reveal" style="--i:7">
+          <span class="snum">v.</span>
+          <div><div class="sname">Apoyo visual y audiovisual</div><div class="sdesc">Conceptualización de piezas gráficas y videos que acompañan la narrativa.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CIERRE -->
+<div class="pull dark">
+  <div class="container">
+    <blockquote class="reveal" style="--i:1">Las personas no solo compran productos o servicios. También confían en marcas y organizaciones que saben comunicar quiénes son y qué valor entregan.</blockquote>
+    <p class="after reveal" style="--i:2">Me encantaría conocer tu historia y explorar cómo podemos trabajar juntos.</p>
+  </div>
+</div>
+
+<!-- CONTACTO -->
+<div class="dark contact">
+  <div class="container">
+    <h2>Para seguir esta conversación.</h2>
+    <ul class="contact-list">
+      <li>
+        <span class="clabel">Quién escribe</span>
+        <span class="cval">Javier Astorga — Periodista &amp; Estratega de Contenidos</span>
+      </li>
+      <li>
+        <span class="clabel">Correo</span>
+        <span class="cval"><a href="mailto:javier95astc@gmail.com">javier95astc@gmail.com</a></span>
+      </li>
+      <li>
+        <span class="clabel">WhatsApp</span>
+        <span class="cval"><a href="https://wa.me/491759931220" target="_blank" rel="noopener">+49 175 993 1220</a></span>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<footer>
+  <p>Estrategia de Contenidos · Comunicación Digital · Periodismo de Marca</p>
+</footer>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var items = document.querySelectorAll('.reveal');
+    if (reduceMotion) {
+      items.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    items.forEach(function (el) { obs.observe(el); });
+  });
+</script>
+
+</body>
+</html>
